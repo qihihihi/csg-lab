@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modul interaktif Context Sensitive Grammar dan Linear Bounded Automaton.">
+  <meta name="theme-color" content="#dce8f5">
+  <title>Context Sensitive Grammar — Interactive Learning</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="CSG Lab beranda">
+        <span class="brand-mark">Σ</span>
+        <span><span class="brand-name">CSG LAB</span><span class="brand-sub">TEORI BAHASA & AUTOMATA</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#video">Video</a><a href="#konsep">Konsep</a><a href="#perbandingan">Perbandingan</a>
+        <a href="#contoh">Contoh</a><a href="#produksi">Produksi</a><a href="#lba">LBA</a><a href="#ringkasan">Ringkasan</a><a href="#referensi">Referensi</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"><span class="theme-icon" id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Interactive learning module</span>
+        <h1>Memahami <span>Context Sensitive</span> Grammar.</h1>
+        <p class="hero-copy">Pelajari bagaimana sebuah simbol dapat berubah karena konteks di sekitarnya. Mulai dari konsep dasar, aturan produksi, hingga mesin abstrak yang mengenalinya: Linear Bounded Automaton.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#konsep">Mulai belajar <span>↗</span></a>
+          <a class="btn btn-soft" href="#produksi">Coba simulasi <span>⌁</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="meta-dot"></i> Bahasa Indonesia</span>
+          <span>◷ 20–30 menit belajar</span>
+          <span>▦ Interaktif</span>
+        </div>
+      </div>
+
+      <div class="demo-shell" aria-label="Animasi perubahan aturan Context Sensitive Grammar">
+        <div class="demo-inner">
+          <div class="demo-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="live-label">● LIVE GRAMMAR PROCESS</span>
+          </div>
+          <div class="demo-heading">Perhatikan perubahan simbol</div>
+          <p class="demo-sub">A berubah hanya saat berada di antara konteks a dan b.</p>
+          <div class="derivation">
+            <div class="symbol-group initial-group">
+              <span class="symbol context">a</span><span class="symbol focus">A</span><span class="symbol context">b</span>
+            </div>
+            <span class="derive-arrow">⟶</span>
+            <div class="symbol-group result-group">
+              <span class="symbol context">a</span><span class="symbol new">X</span><span class="symbol new">Y</span><span class="symbol context">b</span>
+            </div>
+          </div>
+          <div class="rule-caption"><span>Aturan produksi</span><span class="rule-pill">aAb → aXYb</span></div>
+          <div class="demo-footer">
+            <span>Simulasi derivasi berulang otomatis</span>
+            <span class="progress-dots"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video pembelajaran tetap: Google Drive -->
+  <section class="video-section" id="video">
+    <div class="container">
+      <div class="video-card reveal">
+        <div class="video-copy">
+          <span class="eyebrow">Video pembelajaran</span>
+          <h2>Video penjelasan materi CSG.</h2>
+          <p>Video pembelajaran ini merupakan bagian tetap dari modul Context Sensitive Grammar.</p>
+          <div class="video-status" id="videoStatus" aria-live="polite">Video disematkan dari Google Drive.</div>
+        </div>
+        <div class="video-frame-wrap">
+          <div class="video-frame" id="videoFrame">
+            <iframe
+              src="https://drive.google.com/file/d/1HsaN9l-_mSAE4uImVQz4oBK2XROFlT0-/preview"
+              title="Video pembelajaran Context Sensitive Grammar"
+              allow="autoplay"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <p class="video-status" style="margin:10px 2px 0">
+            Pemutar bermasalah?
+            <a href="https://drive.google.com/file/d/1HsaN9l-_mSAE4uImVQz4oBK2XROFlT0-/view?usp=sharing"
+               target="_blank" rel="noopener noreferrer">Buka video di Google Drive</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section reveal" id="konsep">
+      <div class="section-head">
+        <div><span class="index-tag">01 / PENGERTIAN</span><h2>Apa itu Context Sensitive Grammar?</h2></div>
+        <p>CSG merupakan salah satu jenis tata bahasa formal pada Hierarki Chomsky, dengan aturan produksi yang mempertahankan konteks simbol di sekitarnya.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="icon-box">⌘</div>
+          <h3>Definisi sederhana</h3>
+          <p><b>Context Sensitive Grammar (CSG)</b> atau Tata Bahasa Sensitif Konteks adalah grammar yang penggantian sebuah nonterminal dapat bergantung pada simbol-simbol yang berada di sebelah kiri dan kanannya.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-box">⇄</div>
+          <h3>Mengapa disebut sensitif konteks?</h3>
+          <p>Karena suatu simbol tidak selalu dapat diganti begitu saja. Aturan dapat mensyaratkan konteks tertentu agar penggantian diperbolehkan.</p>
+        </article>
+      </div>
+      <div class="formula-box">
+        <div class="formula">αAβ → αγβ</div>
+        <div class="formula-note">Bentuk umum aturan produksi CSG</div>
+      </div>
+      <div class="callout"><span class="callout-mark">✦</span><div><strong>Ingat:</strong> α dan β menunjukkan konteks di sekitar A, sedangkan γ adalah pengganti A. Pada aturan nonkontraktif, string hasil tidak lebih pendek daripada string semula.</div></div>
+
+      <div class="deep-block">
+        <h3>Grammar sebagai sistem formal</h3>
+        <p>Sebuah grammar dapat dituliskan sebagai empat komponen. Penulisannya dapat sedikit berbeda antar buku, tetapi komponen utamanya sama.</p>
+        <div class="formula-box"><div class="formula">G = (N, Σ, P, S)</div><div class="formula-note">Empat komponen pembentuk grammar</div></div>
+        <div class="deep-grid">
+          <div class="deep-card"><b>N</b><strong>Nonterminal</strong><p>Simbol bantu yang masih dapat dikembangkan oleh aturan produksi, misalnya S, A, dan B.</p></div>
+          <div class="deep-card"><b>Σ</b><strong>Terminal</strong><p>Simbol akhir yang menjadi bagian dari string bahasa, misalnya a, b, dan c.</p></div>
+          <div class="deep-card"><b>P</b><strong>Production rules</strong><p>Kumpulan aturan yang menentukan bagaimana suatu string dapat diturunkan menjadi string lain.</p></div>
+          <div class="deep-card"><b>S</b><strong>Start symbol</strong><p>Simbol awal tempat proses derivasi dimulai. Biasanya merupakan salah satu nonterminal.</p></div>
+          <div class="deep-card"><b>ε</b><strong>String kosong</strong><p>String tanpa simbol. Panjangnya sama dengan nol.</p></div>
+          <div class="deep-card"><b>Σ*</b><strong>Kumpulan string</strong><p>Seluruh string berhingga yang dibentuk dari terminal, termasuk string kosong.</p></div>
+        </div>
+      </div>
+
+      <div class="deep-block">
+        <h3>Membaca notasi aturan produksi</h3>
+        <p>Huruf Yunani pada aturan bukan simbol yang harus muncul secara harfiah di dalam input. Huruf tersebut mewakili rangkaian simbol yang berada di sekitar nonterminal yang akan diganti.</p>
+        <div class="formula-box"><div class="formula">α A β → α γ β</div><div class="formula-note">Konteks kiri + nonterminal + konteks kanan → konteks kiri + pengganti + konteks kanan</div></div>
+        <div class="annotation-grid">
+          <div><b>α</b><span>Rangkaian simbol di sebelah kiri A</span></div>
+          <div><b>A</b><span>Nonterminal yang akan diganti</span></div>
+          <div><b>β</b><span>Rangkaian simbol di sebelah kanan A</span></div>
+          <div><b>γ</b><span>String pengganti A yang tidak kosong</span></div>
+        </div>
+        <p>α dan β boleh berupa string kosong. γ tidak boleh kosong dalam bentuk aturan konteks yang umum dipakai. Simbol-simbol konteks tidak ikut dihapus atau diganti oleh aturan tersebut.</p>
+      </div>
+
+      <div class="deep-block">
+        <h3>Istilah penting dalam proses derivasi</h3>
+        <div class="glossary-grid">
+          <div class="glossary-item"><b>Derivasi</b><span>Urutan penerapan aturan produksi dari simbol awal hingga membentuk suatu string.</span></div>
+          <div class="glossary-item"><b>Sentential form</b><span>String perantara yang dapat berisi terminal dan nonterminal.</span></div>
+          <div class="glossary-item"><b>Sentence</b><span>String hasil derivasi yang seluruh simbolnya berupa terminal.</span></div>
+          <div class="glossary-item"><b>L(G)</b><span>Bahasa yang dihasilkan grammar G, yakni semua string terminal yang dapat diturunkan dari S.</span></div>
+          <div class="glossary-item"><b>u ⇒ v</b><span>u menghasilkan v melalui satu kali penerapan aturan produksi.</span></div>
+          <div class="glossary-item"><b>u ⇒* v</b><span>u menghasilkan v melalui nol atau lebih langkah derivasi.</span></div>
+        </div>
+      </div>
+      <div class="deep-block">
+        <h3>Mengapa konteks dibutuhkan?</h3>
+        <p>Dalam beberapa persoalan, bentuk sebuah simbol saja tidak cukup untuk menentukan apakah simbol tersebut boleh digunakan. Informasi di sekelilingnya ikut menentukan validitasnya.</p>
+        <p>Materi kuliah memberi contoh pada bahasa pemrograman: sebuah variabel seharusnya sudah dideklarasikan sebelum digunakan. Pemeriksaan seperti ini membutuhkan informasi tentang bagian program yang lain, tidak hanya bentuk lokal dari satu ekspresi.</p>
+        <div class="formula-box">
+          <div class="formula">DECLARE(x) &nbsp; → &nbsp; USE(x)</div>
+          <div class="formula-note">Ilustrasi hubungan deklarasi dan penggunaan identifier, bukan aturan produksi CSG literal</div>
+        </div>
+        <p>CSG menjadi model teoretis untuk membahas batasan yang bergantung pada konteks lebih luas. Dalam compiler modern, pemeriksaan deklarasi identifier biasanya dilakukan pada tahap analisis semantik dengan bantuan symbol table, bukan hanya oleh parser CFG.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="perbandingan">
+      <div class="section-head">
+        <div><span class="index-tag">02 / PERBANDINGAN</span><h2>Regular, Context Free, dan Context Sensitive</h2></div>
+        <p>Perbedaan utamanya terletak pada bentuk aturan produksi dan kemampuan mesin abstrak yang mengenali bahasanya.</p>
+      </div>
+      <div class="table-shell">
+        <table>
+          <thead><tr><th>Jenis grammar</th><th>Bentuk aturan umum</th><th>Mesin pengenal</th><th>Karakteristik</th></tr></thead>
+          <tbody>
+            <tr><td>Regular Grammar <span class="type-badge">Tipe 3</span></td><td class="mono">A → aB<br>A → a</td><td>Finite Automaton (DFA/NFA)</td><td>Aturannya paling terbatas. Cocok untuk pola sederhana dan tidak menggunakan memori tambahan seperti stack.</td></tr>
+            <tr><td>Context Free Grammar <span class="type-badge">Tipe 2</span></td><td class="mono">A → γ</td><td>Pushdown Automaton</td><td>Sisi kiri hanya satu nonterminal. Dapat menggambarkan struktur bersarang, seperti tanda kurung yang berpasangan.</td></tr>
+            <tr><td>Context Sensitive Grammar <span class="type-badge">Tipe 1</span></td><td class="mono">αAβ → αγβ<br>|u| ≤ |v|</td><td>Linear Bounded Automaton</td><td>Aturan dapat memperhatikan konteks di kiri dan kanan simbol yang diganti serta bersifat nonkontraktif.</td></tr>
+            <tr><td>Unrestricted Grammar <span class="type-badge">Tipe 0</span></td><td class="mono">u → v</td><td>Turing Machine</td><td>Paling umum. Pembatasan bentuk produksi jauh lebih sedikit, selain sisi kiri tidak kosong.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hierarchy" aria-label="Urutan hierarki Chomsky">
+        <span>Regular</span><b>⊂</b><span>Context Free</span><b>⊂</b><span>Context Sensitive</span>
+      </div>
+      <p class="muted" style="font-size:.77rem;line-height:1.7;margin:17px 3px 0">Contoh bahasa yang termasuk Context Sensitive tetapi bukan Context Free adalah <span class="mono">L = { aⁿbⁿcⁿ | n ≥ 1 }</span>. Artinya, jumlah a, b, dan c harus sama serta muncul dalam urutan tersebut.</p>
+    </section>
+
+    <section class="section reveal" id="aturan-lanjut">
+      <div class="section-head">
+        <div><span class="index-tag">03 / MEMAHAMI PRODUKSI</span><h2>Dua cara melihat aturan CSG</h2></div>
+        <p>Bentuk aturan yang sensitif konteks menjelaskan posisi simbol, sedangkan syarat nonkontraktif menjelaskan panjang string yang dihasilkan.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="icon-box">A</div><h3>Bentuk sensitif konteks</h3>
+          <div class="formula-box"><div class="formula">αAβ → αγβ</div></div>
+          <p>Nonterminal A diganti menjadi γ ketika berada di antara konteks α dan β. Kedua konteks tetap dipertahankan.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-box">| |</div><h3>Bentuk nonkontraktif</h3>
+          <div class="formula-box"><div class="formula">u → v, &nbsp; |u| ≤ |v|</div></div>
+          <p>Panjang hasil tidak boleh lebih pendek daripada panjang sebelum produksi diterapkan. Panjang dapat tetap atau bertambah.</p>
+        </article>
+      </div>
+      <div class="deep-block">
+        <h3>Mengapa dua bentuk ini digunakan?</h3>
+        <p>Bentuk <span class="mono">αAβ → αγβ</span> memperlihatkan ide konteks secara langsung. Bentuk nonkontraktif <span class="mono">u → v</span> lebih ringkas untuk memeriksa apakah sebuah aturan memendekkan string.</p>
+        <p>Dalam teori formal, grammar nonkontraktif dan CSG memiliki kekuatan generatif yang sama (dengan penanganan khusus untuk string kosong). Karena itu, buku yang berbeda dapat memilih penulisan definisi yang berbeda.</p>
+      </div>
+      <h3 style="margin:22px 0 10px;font-size:1rem">Contoh memeriksa aturan produksi</h3>
+      <div class="table-shell">
+        <table>
+          <thead><tr><th>Produksi</th><th>Panjang kiri</th><th>Panjang kanan</th><th>Penilaian</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">aAb → aXYb</td><td>3</td><td>4</td><td><span class="type-badge">Nonkontraktif</span> Panjang bertambah.</td></tr>
+            <tr><td class="mono">AB → XY</td><td>2</td><td>2</td><td><span class="type-badge">Nonkontraktif</span> Panjang tetap.</td></tr>
+            <tr><td class="mono">ABC → AB</td><td>3</td><td>2</td><td><span class="type-badge">Kontraktif</span> Panjang berkurang.</td></tr>
+            <tr><td class="mono">A → ε</td><td>1</td><td>0</td><td><span class="type-badge">Kontraktif</span> Simbol dihapus.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:16px"><span class="callout-mark">✦</span><div><strong>Pengecualian string kosong:</strong> beberapa definisi mengizinkan produksi khusus <span class="mono">S → ε</span> jika S tidak muncul di sisi kanan produksi mana pun. Jangan menganggap semua produksi ε otomatis diperbolehkan.</div></div>
+      <div class="deep-block">
+        <h3>Mengapa keanggotaan bahasa CSG dapat diputuskan?</h3>
+        <p>Misalkan kita ingin memeriksa apakah string target <span class="mono">w</span> dengan panjang n dapat dihasilkan oleh grammar. Karena produksi bersifat nonkontraktif, panjang string selama derivasi tidak pernah berkurang.</p>
+        <p>Jika suatu bentuk perantara sudah lebih panjang dari target, bentuk itu tidak mungkin kembali menjadi w. Karena itu, pencarian cukup memperhatikan bentuk-bentuk perantara yang panjangnya paling banyak n.</p>
+        <p>Alfabet grammar berhingga dan panjang bentuk perantara dibatasi n. Maka hanya ada sejumlah berhingga bentuk string yang perlu diperiksa. Kita dapat membuat penelusuran semua kemungkinan dan berhenti ketika target ditemukan atau seluruh kemungkinan habis.</p>
+        <div class="formula-box"><div class="formula">|u| ≤ |v| ≤ |w| = n</div><div class="formula-note">Pada jalur derivasi yang masih mungkin menghasilkan target w</div></div>
+        <div class="reference-note"><strong>Catatan kompleksitas:</strong> decidable tidak berarti efisien. Jumlah kemungkinan bentuk perantara dapat sangat besar; decidability hanya menjamin bahwa prosedur keputusan dapat selesai untuk setiap input.</div>
+      </div>
+      <div class="deep-block">
+        <h3>Strategi menjawab soal produksi</h3>
+        <div class="explain-list">
+          <div class="explain-row"><span class="tiny-num">1</span><span><b>Identifikasi sisi kiri dan kanan.</b> Hitung semua terminal dan nonterminal.</span></div>
+          <div class="explain-row"><span class="tiny-num">2</span><span><b>Bandingkan panjang.</b> Pastikan panjang sisi kanan tidak lebih kecil daripada sisi kiri.</span></div>
+          <div class="explain-row"><span class="tiny-num">3</span><span><b>Periksa konteks.</b> Untuk bentuk normal CSG, pastikan A diganti di antara konteks yang dipertahankan.</span></div>
+          <div class="explain-row"><span class="tiny-num">4</span><span><b>Periksa ε.</b> Pastikan produksi string kosong mengikuti konvensi definisi yang digunakan.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contoh">
+      <div class="section-head">
+        <div><span class="index-tag">04 / CONTOH BAHASA</span><h2>Contoh klasik: bahasa aⁿbⁿcⁿ</h2></div>
+        <p>Bahasa ini menuntut tiga kelompok simbol dengan jumlah yang sama dan urutan yang tetap.</p>
+      </div>
+      <div class="deep-block">
+        <h3>Definisi bahasa</h3>
+        <div class="formula-box"><div class="formula">L = { aⁿbⁿcⁿ | n ≥ 1 }</div></div>
+        <p>Setiap string harus berisi n simbol a, diikuti n simbol b, lalu n simbol c. Nilai n sama untuk ketiga kelompok. Secara informal, grammar menjaga dua hubungan jumlah sekaligus: banyaknya a harus sama dengan b, dan banyaknya b harus sama dengan c.</p>
+        <div>
+          <span class="accept-chip">abc ✓</span><span class="accept-chip">aabbcc ✓</span><span class="accept-chip">aaabbbccc ✓</span>
+          <span class="reject-chip">aabcc ✕</span><span class="reject-chip">abbc ✕</span><span class="reject-chip">abcc ✕</span>
+        </div>
+      </div>
+      <div class="info-grid" style="margin-top:17px">
+        <article class="info-card"><div class="icon-box">≡</div><h3>Mengapa bukan Regular?</h3><p>Finite Automaton memiliki jumlah state terbatas dan tidak mempunyai stack untuk menyimpan hitungan yang terus bertambah. Ia tidak dapat mencocokkan ketiga kelompok dalam pola ini untuk semua nilai n.</p></article>
+        <article class="info-card"><div class="icon-box">≠</div><h3>Mengapa bukan Context Free?</h3><p>Bahasa aⁿbⁿcⁿ adalah contoh standar bahasa yang tidak dapat dihasilkan CFG. Satu stack pada Pushdown Automaton tidak cukup untuk menangani ketiga blok berurutan tersebut dengan jumlah sama.</p></article>
+      </div>
+      <div class="deep-block">
+        <h3>Salah satu grammar nonkontraktif untuk bahasa ini</h3>
+        <div class="formula-box" style="text-align:left">
+          <div class="formula" style="font-size:.95rem;line-height:2">
+            S → abc | aAbc<br>
+            Ab → bA<br>
+            Ac → Bbcc<br>
+            bB → Bb<br>
+            aB → aa | aaA
+          </div>
+          <div class="formula-note" style="text-align:left">S adalah simbol awal; A dan B adalah nonterminal bantu yang bertindak seperti penanda bergerak.</div>
+        </div>
+        <p>Semua produksi pada contoh ini tidak memendekkan string. Grammar tersebut ditulis dalam bentuk nonkontraktif, yang memiliki kekuatan generatif sama dengan CSG.</p>
+      </div>
+      <h3 style="margin:22px 0 8px;font-size:1rem">Derivasi lengkap untuk n = 3</h3>
+      <p class="muted" style="font-size:.82rem;line-height:1.75;margin:0">Tujuannya menghasilkan <span class="mono">aaabbbccc</span>. Tekan tombol untuk menelusuri semua tahapnya, termasuk satu langkah perantara penting ketika B bergerak ke kiri.</p>
+      <div class="sim-panel" style="margin-top:14px">
+        <div class="string-well" id="anbncnDisplay"><span class="char focus">S</span></div>
+        <div class="sim-actions">
+          <button class="btn btn-primary" id="anbncnNext">Langkah berikutnya →</button>
+          <button class="btn btn-soft" id="anbncnAuto">▶ Putar otomatis</button>
+          <button class="btn btn-soft" id="anbncnReset">↺ Dari awal</button>
+        </div>
+        <div class="sim-status" id="anbncnStatus" aria-live="polite">Langkah 0 dari 12. Mulai dari simbol S.</div>
+      </div>
+      <div class="reference-note">
+        <strong>Catatan pembacaan slide:</strong> pada slide 6 terdapat frasa “context-sensitive but strictly context-free”. Kemungkinan ada kata yang terlewat atau salah ketik. Pernyataan teori yang benar untuk bahasa aⁿbⁿcⁿ adalah: <b>context-sensitive, tetapi bukan context-free</b>. Inilah alasan bahasa tersebut dipakai sebagai contoh kekuatan CSG.
+      </div>
+      <div class="deep-block">
+        <h3>Peran simbol bantu A dan B</h3>
+        <p><b>A bergerak ke kanan:</b> A diperkenalkan di dekat awal string. Aturan <span class="mono">Ab → bA</span> membuat A bergerak melewati b. Ketika bertemu c, aturan <span class="mono">Ac → Bbcc</span> menghasilkan tambahan b dan c sekaligus mengubah A menjadi B.</p>
+        <p><b>B bergerak ke kiri:</b> aturan <span class="mono">bB → Bb</span> menggeser B melewati b. Ketika B mencapai a, aturan <span class="mono">aB → aaA</span> menghasilkan a tambahan dan dapat memulai putaran berikutnya. Pada tahap akhir, <span class="mono">aB → aa</span> menghapus penanda terakhir dengan tetap menjaga panjang.</p>
+        <p>Dengan demikian, A dan B membantu grammar mengoordinasikan penambahan simbol di tiga bagian string.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="copy-language">
+      <div class="section-head">
+        <div><span class="index-tag">05 / CONTOH BAHASA KLASIK</span><h2>Copy Language: menggandakan string</h2></div>
+        <p>PPT S12_Advance juga memperkenalkan pola salinan sebagai contoh lain bahasa sensitif konteks.</p>
+      </div>
+      <div class="deep-block">
+        <h3>Definisi copy language</h3>
+        <div class="formula-box"><div class="formula">L = { ww | w ∈ {a,b}* }</div><div class="formula-note">Sebuah string w diikuti salinan persis dari string yang sama</div></div>
+        <p>Artinya, kita memilih sebuah string w yang hanya terdiri dari a dan b, kemudian menuliskan string yang sama persis satu kali lagi setelahnya. Tanda bintang pada {a,b}* berarti w dapat memiliki panjang nol atau lebih.</p>
+        <div class="copy-examples">
+          <div class="copy-example"><code>w = ab</code><p>Salinan w adalah ab, sehingga hasil penggabungannya <b>abab</b>.</p><span class="accept-chip">abab ✓</span></div>
+          <div class="copy-example"><code>w = bba</code><p>Salinan w adalah bba, sehingga hasil penggabungannya <b>bbabba</b>.</p><span class="accept-chip">bbabba ✓</span></div>
+          <div class="copy-example"><code>w = aab</code><p>Salinan w adalah aab, sehingga hasil penggabungannya <b>aabaab</b>.</p><span class="accept-chip">aabaab ✓</span></div>
+          <div class="copy-example"><code>w = ab</code><p>Jika bagian kedua berubah menjadi ba, hasilnya <b>abba</b>, bukan ww.</p><span class="reject-chip">abba ✕</span></div>
+        </div>
+        <div class="reference-note"><strong>Perhatikan:</strong> w ∈ {a,b}* juga memungkinkan w = ε. Jadi, berdasarkan notasi pada slide, ε termasuk copy language. Jika suatu konvensi kelas membatasi bahasa sensitif konteks tanpa ε, kasus string kosong perlu diperlakukan dengan pengecualian khusus atau domain w dibatasi menjadi {a,b}+.</div>
+      </div>
+      <div class="info-grid" style="margin-top:17px">
+        <article class="info-card">
+          <div class="icon-box">↔</div>
+          <h3>Mengapa bukan Context Free?</h3>
+          <p>Untuk memeriksa ww, mesin perlu memastikan karakter pertama dari blok kedua sama dengan karakter pertama dari blok pertama, karakter kedua sama dengan karakter kedua, dan seterusnya. Namun, stack biasa mengeluarkan simbol dengan urutan terakhir masuk terlebih dahulu (LIFO), sehingga urutan pembandingan menjadi terbalik.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-box">▤</div>
+          <h3>Mengapa dapat ditangani LBA?</h3>
+          <p>LBA memiliki pita kerja yang panjangnya dibatasi secara linear. Dengan penanda dan pergerakan kepala baca/tulis, mesin dapat menandai posisi yang sudah dibandingkan tanpa memerlukan pita tak terbatas.</p>
+        </article>
+      </div>
+      <div class="deep-block">
+        <h3>Coba cek pola copy language</h3>
+        <p>Masukkan string dari alfabet a dan b. Simulasi membagi string menjadi dua bagian sama panjang, lalu memeriksa apakah bagian kedua merupakan salinan persis bagian pertama.</p>
+        <div class="membership-demo">
+          <input id="copyInput" type="text" value="abab" maxlength="24" aria-label="Masukkan string copy language" placeholder="Contoh: abab">
+          <button class="btn btn-primary" id="checkCopy">Periksa pola</button>
+        </div>
+        <div class="membership-output" id="copyOutput" aria-live="polite">Contoh: abab diterima karena ab diulang menjadi ab.</div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="produksi">
+      <div class="section-head">
+        <div><span class="index-tag">06 / SIMULASI PRODUKSI</span><h2>Bagaimana aturan produksi bekerja?</h2></div>
+        <p>Lihat bagaimana simbol A diganti menjadi XY, sementara konteks a dan b tetap berada pada posisinya.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <h3>Laboratorium aturan produksi</h3>
+          <p>Tekan tombol langkah untuk melihat proses penggantian secara bertahap.</p>
+          <div class="mini-rule">aAb → aXYb</div>
+          <div class="string-well" id="productionDisplay" style="margin-top:14px">
+            <span class="char">a</span><span class="char focus">A</span><span class="char">b</span>
+          </div>
+          <div class="sim-actions">
+            <button class="btn btn-primary" id="productionNext">Langkah berikutnya →</button>
+            <button class="btn btn-soft" id="productionReset">↺ Ulangi</button>
+          </div>
+          <div class="sim-status" id="productionStatus" aria-live="polite">String awal: aAb. Simbol A berada di antara a dan b.</div>
+        </div>
+        <div class="sim-panel">
+          <h3>Membaca aturan</h3>
+          <p>Perhatikan bagian kiri dan kanan dari tanda panah.</p>
+          <div class="explain-list">
+            <div class="explain-row"><span class="tiny-num">1</span><span><b>Temukan pola.</b> String harus memiliki susunan aAb agar aturan ini cocok diterapkan.</span></div>
+            <div class="explain-row"><span class="tiny-num">2</span><span><b>Periksa konteks.</b> A berada setelah a dan sebelum b. Kedua simbol konteks ini dipertahankan.</span></div>
+            <div class="explain-row"><span class="tiny-num">3</span><span><b>Lakukan penggantian.</b> Hanya A yang diganti menjadi XY, sehingga hasil akhirnya aXYb.</span></div>
+          </div>
+          <div class="callout" style="margin-top:17px"><span class="callout-mark">ⓘ</span><div>Ini adalah satu contoh aturan produksi, bukan grammar lengkap untuk menghasilkan seluruh bahasa.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="keanggotaan">
+      <div class="section-head">
+        <div><span class="index-tag">07 / KEANGGOTAAN BAHASA</span><h2>Apakah sebuah string termasuk bahasa?</h2></div>
+        <p>Keanggotaan bahasa menanyakan apakah suatu string dapat dihasilkan dari simbol awal grammar.</p>
+      </div>
+      <div class="deep-block">
+        <h3>Pemeriksaan untuk L = {aⁿbⁿcⁿ | n ≥ 1}</h3>
+        <p>Periksa tiga syarat: simbol harus muncul dalam urutan blok a lalu b lalu c, setiap blok harus memiliki jumlah yang sama, dan n harus minimal satu.</p>
+        <div class="table-shell">
+          <table>
+            <thead><tr><th>String</th><th>Jumlah a,b,c</th><th>Alasan</th><th>Hasil</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">abc</td><td>1, 1, 1</td><td>Urutan dan jumlah sesuai.</td><td>Ya</td></tr>
+              <tr><td class="mono">aabbcc</td><td>2, 2, 2</td><td>Urutan dan jumlah sesuai.</td><td>Ya</td></tr>
+              <tr><td class="mono">aaabbbccc</td><td>3, 3, 3</td><td>Urutan dan jumlah sesuai.</td><td>Ya</td></tr>
+              <tr><td class="mono">aabcc</td><td>2, 1, 2</td><td>Jumlah b tidak sama.</td><td>Tidak</td></tr>
+              <tr><td class="mono">abbc</td><td>1, 2, 1</td><td>Jumlah tiap blok berbeda.</td><td>Tidak</td></tr>
+              <tr><td class="mono">abca</td><td>2, 1, 1</td><td>a muncul lagi setelah blok c.</td><td>Tidak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="info-grid" style="margin-top:16px">
+        <article class="info-card"><div class="icon-box">✓</div><h3>Diterima grammar</h3><p>String termasuk L(G) jika ada setidaknya satu rangkaian produksi yang mengubah simbol awal S menjadi string tersebut dan hasil akhirnya hanya berisi terminal.</p></article>
+        <article class="info-card"><div class="icon-box">⌕</div><h3>Mencari derivasi</h3><p>Kita dapat menelusuri kemungkinan derivasi. Untuk grammar nonkontraktif, panjang string perantara tidak berkurang sehingga pencarian target sepanjang n dapat dibatasi pada string yang panjangnya tidak melebihi n.</p></article>
+      </div>
+      <div class="callout" style="margin-top:16px"><span class="callout-mark">ⓘ</span><div><strong>Catatan teori:</strong> jumlah kemungkinan string perantara yang perlu dipertimbangkan tetap bisa sangat besar. Jadi, meskipun keanggotaan bahasa sensitif konteks dapat diputuskan, proses pencariannya tidak selalu cepat.</div></div>
+    </section>
+
+    <section class="section reveal" id="lba">
+      <div class="section-head">
+        <div><span class="index-tag">08 / LINEAR BOUNDED AUTOMATON</span><h2>Mengenal Linear Bounded Automaton</h2></div>
+        <p>LBA adalah model Turing Machine dengan ruang pita kerja yang dibatasi secara linear terhadap panjang input.</p>
+      </div>
+      <div class="info-grid" style="margin-bottom:18px">
+        <article class="info-card">
+          <div class="icon-box">▤</div>
+          <h3>Pita terbatas</h3>
+          <p>Input ditempatkan di antara penanda batas kiri dan kanan (endmarkers). Untuk input sepanjang n, ruang pita kerja dibatasi oleh konstanta dikali n. Kepala baca/tulis tidak boleh menyeberangi kedua penanda tersebut.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-box">↔</div>
+          <h3>Hubungan dengan CSG</h3>
+          <p>LBA mengenali kelas bahasa sensitif konteks. Karena itu, LBA menjadi model komputasi yang berhubungan langsung dengan Context Sensitive Grammar.</p>
+        </article>
+      </div>
+      <div class="deep-block">
+        <h3>Model formal dan komponennya</h3>
+        <p>LBA biasanya dipahami sebagai Turing Machine nondeterministik yang kepala baca/tulisnya dibatasi pada bagian pita yang panjangnya linear terhadap panjang input. Notasi tuple dapat bervariasi antar buku; bentuk ringkas berikut memperlihatkan komponen inti.</p>
+        <div class="formula-box"><div class="formula">M = (Q, Σ, Γ, δ, q₀, F)</div><div class="formula-note">Komponen inti mesin; LBA juga memiliki pembatasan ruang pita</div></div>
+        <div class="glossary-grid">
+          <div class="glossary-item"><b>Q</b><span>Himpunan state atau keadaan mesin.</span></div>
+          <div class="glossary-item"><b>Σ</b><span>Alfabet input yang dipakai string masukan.</span></div>
+          <div class="glossary-item"><b>Γ</b><span>Alfabet pita, biasanya mencakup simbol input dan simbol bantu.</span></div>
+          <div class="glossary-item"><b>δ</b><span>Fungsi transisi yang menentukan langkah mesin selanjutnya.</span></div>
+          <div class="glossary-item"><b>q₀</b><span>State awal saat proses komputasi dimulai.</span></div>
+          <div class="glossary-item"><b>F</b><span>Himpunan state penerima.</span></div>
+        </div>
+      </div>
+      <div class="deep-block">
+        <h3>Perbandingan kapasitas memori</h3>
+        <div class="deep-grid">
+          <div class="deep-card"><b>FA</b><strong>Finite Automaton</strong><p>Menyimpan informasi melalui state yang jumlahnya terbatas.</p></div>
+          <div class="deep-card"><b>PDA</b><strong>Pushdown Automaton</strong><p>Memiliki memori tambahan berupa stack.</p></div>
+          <div class="deep-card"><b>LBA</b><strong>Linear Bounded</strong><p>Memiliki area pita kerja dengan ukuran linear terhadap input.</p></div>
+        </div>
+        <p>Turing Machine umum dapat menggunakan pita kerja yang tidak dibatasi secara linear. LBA lebih terbatas dalam penggunaan ruang, tetapi mampu mengenali bahasa sensitif konteks.</p>
+      </div>
+      <div class="lba-layout">
+        <div class="tape-area">
+          <div class="tape-label"><span>SIMULASI PITA LBA</span><span class="mono">INPUT: aabbcc</span></div>
+          <div class="tape" id="lbaTape" aria-label="Pita LBA"></div>
+          <div class="tape-controls">
+            <button class="btn btn-primary" id="lbaNext">Gerakkan kepala →</button>
+            <button class="btn btn-soft" id="lbaAuto">▶ Putar otomatis</button>
+            <button class="btn btn-soft" id="lbaReset">↺ Reset</button>
+          </div>
+          <div class="step-readout" id="lbaReadout" aria-live="polite">Kepala berada di batas kiri pita.</div>
+        </div>
+        <div class="lba-facts">
+          <div class="fact-box"><strong>1. Input</strong><p>Simulasi menggunakan string aabbcc yang disimpan di dalam pita dengan penanda batas di kedua ujung.</p></div>
+          <div class="fact-box"><strong>2. Kepala baca/tulis</strong><p>Penanda biru menunjukkan posisi kepala yang bergerak sel demi sel di sepanjang pita.</p></div>
+          <div class="fact-box"><strong>3. Batas ruang</strong><p>Penanda batas membantu menggambarkan bahwa LBA tidak memiliki pita kerja tak terbatas seperti Turing Machine biasa.</p></div>
+        </div>
+      </div>
+      <div class="deep-block">
+        <h3>Strategi konseptual LBA memeriksa aⁿbⁿcⁿ</h3>
+        <p>Bayangkan mesin perlu memasangkan satu a, satu b, dan satu c pada setiap putaran. Untuk melakukan itu, mesin dapat menandai simbol yang sudah dipasangkan menggunakan simbol bantu pada pita.</p>
+        <div class="explain-list">
+          <div class="explain-row"><span class="tiny-num">1</span><span><b>Cari a yang belum ditandai.</b> Tandai sebagai simbol a yang sedang diproses.</span></div>
+          <div class="explain-row"><span class="tiny-num">2</span><span><b>Cari b yang belum ditandai.</b> Bergerak ke kanan dan tandai satu b yang sesuai.</span></div>
+          <div class="explain-row"><span class="tiny-num">3</span><span><b>Cari c yang belum ditandai.</b> Temukan satu c dan tandai pula.</span></div>
+          <div class="explain-row"><span class="tiny-num">4</span><span><b>Ulangi dan verifikasi.</b> Kembali ke bagian kiri. Terima jika semua simbol habis dipasangkan dan urutannya valid.</span></div>
+        </div>
+        <p>Ini merupakan gambaran konsep, bukan tabel transisi lengkap. Mesin LBA sesungguhnya perlu mendefinisikan state dan fungsi transisi secara rinci.</p>
+      </div>
+      <div class="callout" style="margin-top:18px"><span class="callout-mark">✦</span><div><strong>Teorema utama:</strong> kelas bahasa yang dapat dihasilkan oleh CSG sama dengan kelas bahasa yang dapat diterima oleh LBA nondeterministik. Keduanya setara dalam kekuatan untuk mengenali bahasa sensitif konteks.</div></div>
+    </section>
+
+    <section class="section reveal" id="ringkasan">
+      <div class="section-head">
+        <div><span class="index-tag">09 / RANGKUMAN</span><h2>Inti materi yang perlu diingat</h2></div>
+        <p>Gunakan bagian ini untuk mengulang konsep sebelum mengerjakan latihan atau mempersiapkan presentasi.</p>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card"><b>01</b><strong>Definisi CSG</strong><p>Grammar Type-1 yang aturan produksinya sensitif terhadap konteks atau dapat ditulis dalam bentuk nonkontraktif.</p></div>
+        <div class="deep-card"><b>02</b><strong>Aturan produksi</strong><p>Bentuk konteksnya αAβ → αγβ. A diganti sementara konteks kiri dan kanan dipertahankan.</p></div>
+        <div class="deep-card"><b>03</b><strong>Nonkontraktif</strong><p>Panjang sisi kanan tidak lebih pendek daripada panjang sisi kiri.</p></div>
+        <div class="deep-card"><b>04</b><strong>Contoh bahasa</strong><p>aⁿbⁿcⁿ adalah bahasa sensitif konteks yang bukan bahasa bebas konteks.</p></div>
+        <div class="deep-card"><b>05</b><strong>Mesin LBA</strong><p>Model Turing Machine yang ruang pitanya dibatasi secara linear terhadap panjang input.</p></div>
+        <div class="deep-card"><b>06</b><strong>Kesetaraan</strong><p>CSG menghasilkan kelas bahasa yang sama dengan bahasa yang diterima LBA nondeterministik.</p></div>
+        <div class="deep-card"><b>07</b><strong>Copy language</strong><p>{ww | w ∈ {a,b}*} merupakan contoh lain bahasa sensitif konteks pada materi kuliah.</p></div>
+        <div class="deep-card"><b>08</b><strong>Endmarkers</strong><p>Kepala baca/tulis LBA bekerja di antara penanda batas kiri dan kanan pita input.</p></div>
+      </div>
+      <div class="callout"><span class="callout-mark">✓</span><div><strong>Kalimat inti:</strong> Regular Grammar dikenali Finite Automaton, Context Free Grammar dikenali Pushdown Automaton, sedangkan Context Sensitive Grammar berhubungan dengan Linear Bounded Automaton.</div></div>
+    </section>
+
+
+    <section class="section reveal" id="kuis">
+      <div class="section-head">
+        <div><span class="index-tag">11 / CEK PEMAHAMAN</span><h2>Sudah memahami materinya?</h2></div>
+        <p>Jawab pertanyaan singkat berikut untuk menguji pemahaman tentang CSG dan LBA.</p>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-count" id="quizCount">PERTANYAAN 1 / 3</div>
+        <div class="question" id="quizQuestion">Apa ciri penting Context Sensitive Grammar?</div>
+        <div id="quizOptions"></div>
+        <div class="quiz-nav">
+          <span class="quiz-count" id="quizProgress">0 jawaban benar</span>
+          <button class="btn btn-primary" id="quizCheck">Periksa jawaban</button>
+        </div>
+        <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits-footer" id="referensi">
+    <div class="credits-inner">
+      <section class="bibliography" aria-labelledby="bibliographyTitle">
+        <h2 id="bibliographyTitle">Daftar Pustaka</h2>
+        <ol>
+          <li>Chomsky, N. (1959). On certain formal properties of grammars. <em>Information and Control, 2</em>(2), 137–167.</li>
+          <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <em>Introduction to Automata Theory, Languages, and Computation</em> (3rd ed.). Pearson.</li>
+          <li>Kuroda, S.-Y. (1964). Classes of languages and linear-bounded automata. <em>Information and Control, 7</em>(2), 207–223.</li>
+          <li>Linz, P. (2017). <em>An Introduction to Formal Languages and Automata</em> (6th ed.). Jones &amp; Bartlett Learning.</li>
+          <li>Sipser, M. (2013). <em>Introduction to the Theory of Computation</em> (3rd ed.). Cengage Learning.</li>
+        </ol>
+      </section>
+      <section class="author-credit" aria-labelledby="authorTitle">
+        <h2 id="authorTitle">Dibuat oleh</h2>
+        <p>Nama: <strong>Muhammad Faqih</strong></p>
+        <p>NIM: D121251092</p>
+        <p>Teknik Informatika</p>
+        <p>Universitas Hasanuddin</p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
